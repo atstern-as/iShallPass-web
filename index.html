@@ -1,19 +1,35 @@
-<!doctype html>
-<html lang="en" data-lang="en">
+<!DOCTYPE html>
+
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>iShallPass – your garage door, from the driver's seat</title>
-<meta name="description" content="iShallPass opens and closes your iSmartGate garage door from the car's screen. For cars with Google built-in (Android Automotive OS), tested in Polestar 4 and Polestar 2.">
+<script>
+  // Send Norwegian visitors to the Norwegian page, unless they have
+  // chosen English. Search engines see this English page as it is.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    var browser = (navigator.language || "en").toLowerCase();
+    if (saved === "no" || (!saved && /^(nb|nn|no)/.test(browser))) {
+      location.replace("/no/" + location.hash);
+    }
+  })();
+</script>
+<meta content="iShallPass opens and closes your iSmartGate garage door from the car's screen. For cars with Google built-in (Android Automotive OS), tested in Polestar 4 and Polestar 2." name="description"/>
 <link rel="canonical" href="https://ishallpass.atstern.com/">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#1B2127">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://ishallpass.atstern.com/">
+<link rel="alternate" hreflang="no" href="https://ishallpass.atstern.com/no/">
+<link rel="alternate" hreflang="x-default" href="https://ishallpass.atstern.com/">
+<link href="/favicon.ico" rel="icon" sizes="48x48"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<meta content="#1B2127" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <style>
   :root {
     --bg: #DCE0E4;
@@ -59,8 +75,6 @@
   }
 
   /* Language switch: only the chosen language is shown */
-  html[data-lang="en"] .no { display: none; }
-  html[data-lang="no"] .en { display: none; }
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
@@ -295,322 +309,300 @@
   @media (prefers-reduced-motion: reduce) {
     .door { transition: none; }
   }
+  .lang a {
+    font: 600 0.875rem/1 "Barlow", sans-serif;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 8px 14px;
+  }
+  .lang a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 </style>
 </head>
 <body>
-
 <div class="wrap">
-
-  <header>
-    <a class="wordmark" href="./">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M8 26 L32 10 L56 26 V54" fill="none" stroke="#F47B20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M8 26 V54" fill="none" stroke="#F47B20" stroke-width="4" stroke-linecap="round"/>
-        <path d="M17 34 H47 M17 41 H47 M17 48 H47" stroke="#F47B20" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
+<header>
+<a class="wordmark" href="./">
+<svg aria-hidden="true" viewbox="0 0 64 64">
+<path d="M8 26 L32 10 L56 26 V54" fill="none" stroke="#F47B20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<path d="M8 26 V54" fill="none" stroke="#F47B20" stroke-linecap="round" stroke-width="4"></path>
+<path d="M17 34 H47 M17 41 H47 M17 48 H47" stroke="#F47B20" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
       iShallPass
     </a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-set-lang="no" aria-pressed="false">NO</button>
-    </div>
-  </header>
+<nav class="lang" aria-label="Language">
+      <a href="/" hreflang="en" lang="en" data-set-lang="en" aria-current="page">EN</a>
+      <a href="/no/" hreflang="no" lang="nb" data-set-lang="no">NO</a>
+    </nav>
+</header>
+<!-- ---------- Hero ---------- -->
+<div class="hero">
+<div>
+<h1>
+Your garage door, from the driver's seat.
 
-  <!-- ---------- Hero ---------- -->
-  <div class="hero">
-    <div>
-      <h1>
-        <span class="en">Your garage door, from the driver's seat.</span>
-        <span class="no">Garasjeporten, rett fra førersetet.</span>
-      </h1>
-      <p class="lead">
-        <span class="en">iShallPass opens and closes your iSmartGate garage door from the car's screen, shows whether it's open, and tells you if it has been left open.</span>
-        <span class="no">iShallPass åpner og lukker garasjeporten din med iSmartGate fra bilens skjerm, viser om den står åpen, og sier fra hvis den blir stående åpen.</span>
-      </p>
-      <div class="cta-row">
-        <a class="play" href="https://play.google.com/store/apps/details?id=com.atstern.ishallpass">
-          <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1 L17 10 L1 19 Z" fill="currentColor"/></svg>
-          <span class="en">Get it on Google Play</span>
-          <span class="no">Last ned fra Google Play</span>
-        </a>
-        <span class="fits">
-          <span class="en">For cars with Google built-in. Tested in Polestar 4 and Polestar 2. One-time purchase, no subscription.</span>
-          <span class="no">For biler med Google innebygd. Testet i Polestar 4 og Polestar 2. Engangskjøp, ingen abonnement.</span>
-        </span>
-      </div>
-    </div>
+</h1>
+<p class="lead">
+iShallPass opens and closes your iSmartGate garage door from the car's screen, shows whether it's open, and tells you if it has been left open.
 
-    <!-- Car screen behind a garage door that opens on load -->
-    <div class="bay" id="bay">
-      <div class="screen">
-        <div class="screen-title">
-          <span class="en">GARAGE</span>
-          <span class="no">GARASJE</span>
-        </div>
-        <div class="row">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M8 26 L32 10 L56 26 V54 M8 26 V54" fill="none" stroke="#F47B20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path class="slats" d="M17 34 H47 M17 41 H47 M17 48 H47" stroke="#F47B20" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>
-          <span>
-            <span class="en">STATUS: <b id="status-en">OPEN</b></span>
-            <span class="no">STATUS: <b id="status-no">ÅPEN</b></span>
-          </span>
-        </div>
-        <div class="row">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M26 38 V14 a6 6 0 0 1 12 0 V38 a11 11 0 1 1 -12 0 Z" fill="none" stroke="#F47B20" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="32" cy="47" r="5" fill="#F47B20"/>
-          </svg>
-          <span>
-            <span class="en">TEMPERATURE: <b>11.2 °C</b></span>
-            <span class="no">TEMPERATUR: <b>11,2 °C</b></span>
-          </span>
-        </div>
-        <div class="row">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M8 18 Q8 12 14 12 L48 12 Q54 12 54 18 L54 46 Q54 52 48 52 L14 52 Q8 52 8 46 Z" fill="none" stroke="#F47B20" stroke-width="3.8" stroke-linejoin="round"/>
-            <path d="M54 24 L59 24 Q61 24 61 27 L61 37 Q61 40 59 40 L54 40" fill="none" stroke="#F47B20" stroke-width="3.8" stroke-linejoin="round"/>
-            <path d="M17 23 L17 41 M24 23 L24 41" stroke="#F47B20" stroke-width="4.5" stroke-linecap="round"/>
-          </svg>
-          <span>
-            <span class="en">BATTERY: <b>40 %</b></span>
-            <span class="no">BATTERI: <b>40 %</b></span>
-          </span>
-        </div>
-        <button class="screen-btn" id="screen-btn" type="button">
-          <span class="en" id="btn-en">CLOSE GARAGE</span>
-          <span class="no" id="btn-no">LUKK GARASJE</span>
-        </button>
-      </div>
-      <div class="door" aria-hidden="true"></div>
-    </div>
-  </div>
+</p>
+<div class="cta-row">
+<a class="play" href="https://play.google.com/store/apps/details?id=com.atstern.ishallpass">
+<svg aria-hidden="true" height="20" viewbox="0 0 18 20" width="18"><path d="M1 1 L17 10 L1 19 Z" fill="currentColor"></path></svg>
+Get it on Google Play
 
-  <!-- ---------- Features ---------- -->
-  <section aria-labelledby="what">
-    <h2 id="what">
-      <span class="en">What it does</span>
-      <span class="no">Dette gjør appen</span>
-    </h2>
-    <dl class="features">
-      <div class="feature">
-        <dt><span class="en">Open and close with one tap</span><span class="no">Åpne og lukk med ett trykk</span></dt>
-        <dd>
-          <span class="en">The app checks the real door position before it sends a command, so the door never moves the wrong way.</span>
-          <span class="no">Appen sjekker hvor porten faktisk står før den sender en kommando, så porten aldri går feil vei.</span>
-        </dd>
-      </div>
-      <div class="feature">
-        <dt><span class="en">Status at a glance</span><span class="no">Status med et blikk</span></dt>
-        <dd>
-          <span class="en">Open or closed, plus the temperature and sensor battery from your iSmartGate.</span>
-          <span class="no">Åpen eller lukket, pluss temperatur og sensorbatteri fra din iSmartGate.</span>
-        </dd>
-      </div>
-      <div class="feature">
-        <dt><span class="en">Open door alert</span><span class="no">Varsel om åpen port</span></dt>
-        <dd>
-          <span class="en">If the door is left open, you get a notification in the car and can close the door right from it. Choose 5 to 30 minutes, or turn it off.</span>
-          <span class="no">Står porten åpen for lenge, får du et varsel i bilen og kan lukke porten rett fra varselet. Velg 5 til 30 minutter, eller slå det av.</span>
-        </dd>
-      </div>
-      <div class="feature">
-        <dt><span class="en">Door 1, 2 or 3</span><span class="no">Port 1, 2 eller 3</span></dt>
-        <dd>
-          <span class="en">Choose which iSmartGate door the app controls.</span>
-          <span class="no">Velg hvilken port på din iSmartGate appen skal styre.</span>
-        </dd>
-      </div>
-      <div class="feature">
-        <dt><span class="en">Your login stays in the car</span><span class="no">Innloggingen blir i bilen</span></dt>
-        <dd>
-          <span class="en">Encrypted with Android Keystore and sent only to your own iSmartGate. No accounts, no tracking.</span>
-          <span class="no">Kryptert med Android Keystore og sendt bare til din egen iSmartGate. Ingen kontoer, ingen sporing.</span>
-        </dd>
-      </div>
-      <div class="feature">
-        <dt><span class="en">In your language</span><span class="no">På ditt språk</span></dt>
-        <dd>
-          <span class="en">English, Norwegian, Danish and Swedish, following the car's language setting.</span>
-          <span class="no">Engelsk, norsk, dansk og svensk, etter bilens språkinnstilling.</span>
-        </dd>
-      </div>
-    </dl>
-  </section>
+</a>
+<span class="fits">
+For cars with Google built-in. Tested in Polestar 4 and Polestar 2. One-time purchase, no subscription.
 
-  <!-- ---------- Requirements and setup ---------- -->
-  <section aria-labelledby="start">
-    <div class="split">
-      <div>
-        <h2 id="start">
-          <span class="en">What you need</span>
-          <span class="no">Dette trenger du</span>
-        </h2>
-        <ul class="needs">
-          <li>
-            <span class="en">A car with Google built-in (Android Automotive OS), such as Polestar 4 or Polestar 2.</span>
-            <span class="no">En bil med Google innebygd (Android Automotive OS), for eksempel Polestar 4 eller Polestar 2.</span>
-          </li>
-          <li>
-            <span class="en">An iSmartGate with remote access, and its UID, username and password.</span>
-            <span class="no">En iSmartGate med fjerntilgang, og UID, brukernavn og passord til den.</span>
-          </li>
-          <li>
-            <span class="en">An internet connection in the car.</span>
-            <span class="no">Internett i bilen.</span>
-          </li>
-        </ul>
-        <p class="note">
-          <span class="en">Your UID is the part before .isgaccess.com in your iSmartGate web address.</span>
-          <span class="no">UID-en er delen før .isgaccess.com i nettadressen til din iSmartGate.</span>
-        </p>
-      </div>
-      <div>
-        <h2>
-          <span class="en">Set up in a minute</span>
-          <span class="no">Klar på et minutt</span>
-        </h2>
-        <ol class="steps">
-          <li>
-            <span>
-              <span class="en">Install iShallPass from Google Play in the car.</span>
-              <span class="no">Installer iShallPass fra Google Play i bilen.</span>
-            </span>
-          </li>
-          <li>
-            <span>
-              <span class="en">Enter your iSmartGate UID, username and password.</span>
-              <span class="no">Skriv inn UID, brukernavn og passord til din iSmartGate.</span>
-            </span>
-          </li>
-          <li>
-            <span>
-              <span class="en">Test the connection. The app tells you if something needs fixing.</span>
-              <span class="no">Test tilkoblingen. Appen sier fra hvis noe må rettes.</span>
-            </span>
-          </li>
-          <li>
-            <span>
-              <span class="en">Allow notifications to get the open door alert.</span>
-              <span class="no">Tillat varsler for å få varsel om åpen port.</span>
-            </span>
-          </li>
-        </ol>
-        <p class="note">
-          <span class="en">The car shows the keyboard only when parked, so set up before you drive.</span>
-          <span class="no">Bilen viser tastaturet bare når den står parkert, så gjør oppsettet før du kjører.</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- Disclaimer ---------- -->
-  <section class="privacy" aria-labelledby="good-to-know">
-    <h2 id="good-to-know">
-      <span class="en">Good to know</span>
-      <span class="no">Godt å vite</span>
-    </h2>
-    <p>
-      <span class="en">iShallPass works with iSmartGate's remote access as it is set up today. iShallPass is an independent app, not an official iSmartGate product. If iSmartGate changes or removes this access, some or all features may stop working, and atStern AS cannot guarantee that they can be restored.</span>
-      <span class="no">iShallPass fungerer med iSmartGates fjerntilgang slik den er satt opp i dag. iShallPass er en uavhengig app, ikke et offisielt produkt fra iSmartGate. Hvis iSmartGate endrer eller fjerner denne tilgangen, kan noen eller alle funksjoner slutte å virke, og atStern AS kan ikke garantere at de kan gjenopprettes.</span>
-    </p>
-    <p>
-      <span class="en">Always make sure it is safe to open or close the door, also when you close it from a notification without seeing it. The app does not replace or bypass your garage door opener's own safety features, such as obstacle detection and photo eyes. They should always be installed and in working order.</span>
-      <span class="no">Pass alltid på at det er trygt å åpne eller lukke porten, også når du lukker den fra et varsel uten å se den. Appen erstatter eller overstyrer ikke sikkerhetsfunksjonene i portåpneren, som hindringsdeteksjon og fotoceller. De bør alltid være installert og i orden.</span>
-    </p>
-    <p>
-      <span class="en">Unlike a normal remote control, iShallPass works over the internet, so the door can be opened from anywhere. Only open it when you are present, or when you are sure you have control over who gets access to your garage.</span>
-      <span class="no">I motsetning til en vanlig fjernkontroll virker iShallPass over internett, så porten kan åpnes fra hvor som helst. Åpne den bare når du er til stede, eller når du er sikker på at du har kontroll over hvem som får tilgang til garasjen.</span>
-    </p>
-    <p>
-      <span class="en">The app is provided as is. To the extent permitted by law, atStern AS is not responsible for loss or damage caused by the app not working, by changes at iSmartGate, or by how the app is used. <a href="terms.html">Read the terms of use</a>.</span>
-      <span class="no">Appen leveres som den er. Så langt loven tillater det, er atStern AS ikke ansvarlig for tap eller skade som skyldes at appen ikke fungerer, endringer hos iSmartGate, eller hvordan appen brukes. <a href="terms.html">Les bruksvilkårene</a>.</span>
-    </p>
-  </section>
-
-  <!-- ---------- Privacy ---------- -->
-  <section class="privacy" aria-labelledby="privacy">
-    <h2 id="privacy">
-      <span class="en">Privacy</span>
-      <span class="no">Personvern</span>
-    </h2>
-    <p>
-      <span class="en">iShallPass collects no personal data for the developer. Your login is stored encrypted in the car and sent only to your own iSmartGate. <a href="privacy.html">Read the privacy policy</a>.</span>
-      <span class="no">iShallPass samler ikke inn personopplysninger til utvikleren. Innloggingen lagres kryptert i bilen og sendes bare til din egen iSmartGate. <a href="privacy.html">Les personvernerklæringen</a>.</span>
-    </p>
-  </section>
-
-  <!-- ---------- Also from atStern ---------- -->
-  <section aria-labelledby="also">
-    <h2 id="also">
-      <span class="en">Also from atStern</span>
-      <span class="no">Også fra atStern</span>
-    </h2>
-    <a class="sister" href="https://ishallnotslip.atstern.com">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 1.5L12 22.5 M2.91 6.75L21.09 17.25 M2.91 17.25L21.09 6.75 M12 6.4L9.47 4.12 M12 6.4L14.53 4.12 M7.15 9.2L3.92 10.25 M7.15 9.2L6.44 5.87 M7.15 14.8L6.44 18.13 M7.15 14.8L3.92 13.75 M12 17.6L14.53 19.88 M12 17.6L9.47 19.88 M16.85 14.8L20.08 13.75 M16.85 14.8L17.56 18.13 M16.85 9.2L17.56 5.87 M16.85 9.2L20.08 10.25" fill="none" stroke="#F47B20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>
-        <span class="sister-name">iShallNotSlip</span>
-        <span class="sister-desc">
-          <span class="en">The real outdoor and road surface temperature where you drive, with a warning when there is a risk of frost. For cars with Google built-in in Norway and Sweden.</span>
-          <span class="no">Riktig ute- og veibanetemperatur der du kjører, med varsel når det er fare for frost. For biler med Google innebygd i Norge og Sverige.</span>
-        </span>
-      </span>
-      <span class="more">
-        <span class="en">Read more →</span>
-        <span class="no">Les mer →</span>
-      </span>
-    </a>
-  </section>
+</span>
+</div>
+</div>
+<!-- Car screen behind a garage door that opens on load -->
+<div class="bay" id="bay">
+<div class="screen">
+<div class="screen-title">
+GARAGE
 
 </div>
+<div class="row">
+<svg aria-hidden="true" viewbox="0 0 64 64">
+<path d="M8 26 L32 10 L56 26 V54 M8 26 V54" fill="none" stroke="#F47B20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<path class="slats" d="M17 34 H47 M17 41 H47 M17 48 H47" stroke="#F47B20" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span>
+STATUS: <b id="status-en">OPEN</b>
 
+</span>
+</div>
+<div class="row">
+<svg aria-hidden="true" viewbox="0 0 64 64">
+<path d="M26 38 V14 a6 6 0 0 1 12 0 V38 a11 11 0 1 1 -12 0 Z" fill="none" stroke="#F47B20" stroke-linejoin="round" stroke-width="4"></path>
+<circle cx="32" cy="47" fill="#F47B20" r="5"></circle>
+</svg>
+<span>
+TEMPERATURE: <b>11.2 °C</b>
+
+</span>
+</div>
+<div class="row">
+<svg aria-hidden="true" viewbox="0 0 64 64">
+<path d="M8 18 Q8 12 14 12 L48 12 Q54 12 54 18 L54 46 Q54 52 48 52 L14 52 Q8 52 8 46 Z" fill="none" stroke="#F47B20" stroke-linejoin="round" stroke-width="3.8"></path>
+<path d="M54 24 L59 24 Q61 24 61 27 L61 37 Q61 40 59 40 L54 40" fill="none" stroke="#F47B20" stroke-linejoin="round" stroke-width="3.8"></path>
+<path d="M17 23 L17 41 M24 23 L24 41" stroke="#F47B20" stroke-linecap="round" stroke-width="4.5"></path>
+</svg>
+<span>
+BATTERY: <b>40 %</b>
+
+</span>
+</div>
+<button class="screen-btn" id="screen-btn" type="button">
+<span id="btn-en">CLOSE GARAGE</span>
+
+</button>
+</div>
+<div aria-hidden="true" class="door"></div>
+</div>
+</div>
+<!-- ---------- Features ---------- -->
+<section aria-labelledby="what">
+<h2 id="what">
+What it does
+
+</h2>
+<dl class="features">
+<div class="feature">
+<dt>Open and close with one tap</dt>
+<dd>
+The app checks the real door position before it sends a command, so the door never moves the wrong way.
+
+</dd>
+</div>
+<div class="feature">
+<dt>Status at a glance</dt>
+<dd>
+Open or closed, plus the temperature and sensor battery from your iSmartGate.
+
+</dd>
+</div>
+<div class="feature">
+<dt>Open door alert</dt>
+<dd>
+If the door is left open, you get a notification in the car and can close the door right from it. Choose 5 to 30 minutes, or turn it off.
+
+</dd>
+</div>
+<div class="feature">
+<dt>Door 1, 2 or 3</dt>
+<dd>
+Choose which iSmartGate door the app controls.
+
+</dd>
+</div>
+<div class="feature">
+<dt>Your login stays in the car</dt>
+<dd>
+Encrypted with Android Keystore and sent only to your own iSmartGate. No accounts, no tracking.
+
+</dd>
+</div>
+<div class="feature">
+<dt>In your language</dt>
+<dd>
+English, Norwegian, Danish and Swedish, following the car's language setting.
+
+</dd>
+</div>
+</dl>
+</section>
+<!-- ---------- Requirements and setup ---------- -->
+<section aria-labelledby="start">
+<div class="split">
+<div>
+<h2 id="start">
+What you need
+
+</h2>
+<ul class="needs">
+<li>
+A car with Google built-in (Android Automotive OS), such as Polestar 4 or Polestar 2.
+
+</li>
+<li>
+An iSmartGate with remote access, and its UID, username and password.
+
+</li>
+<li>
+An internet connection in the car.
+
+</li>
+</ul>
+<p class="note">
+Your UID is the part before .isgaccess.com in your iSmartGate web address.
+
+</p>
+</div>
+<div>
+<h2>
+Set up in a minute
+
+</h2>
+<ol class="steps">
+<li>
+<span>
+Install iShallPass from Google Play in the car.
+
+</span>
+</li>
+<li>
+<span>
+Enter your iSmartGate UID, username and password.
+
+</span>
+</li>
+<li>
+<span>
+Test the connection. The app tells you if something needs fixing.
+
+</span>
+</li>
+<li>
+<span>
+Allow notifications to get the open door alert.
+
+</span>
+</li>
+</ol>
+<p class="note">
+The car shows the keyboard only when parked, so set up before you drive.
+
+</p>
+</div>
+</div>
+</section>
+<!-- ---------- Disclaimer ---------- -->
+<section aria-labelledby="good-to-know" class="privacy">
+<h2 id="good-to-know">
+Good to know
+
+</h2>
+<p>
+iShallPass works with iSmartGate's remote access as it is set up today. iShallPass is an independent app, not an official iSmartGate product. If iSmartGate changes or removes this access, some or all features may stop working, and atStern AS cannot guarantee that they can be restored.
+
+</p>
+<p>
+Always make sure it is safe to open or close the door, also when you close it from a notification without seeing it. The app does not replace or bypass your garage door opener's own safety features, such as obstacle detection and photo eyes. They should always be installed and in working order.
+
+</p>
+<p>
+Unlike a normal remote control, iShallPass works over the internet, so the door can be opened from anywhere. Only open it when you are present, or when you are sure you have control over who gets access to your garage.
+
+</p>
+<p>
+The app is provided as is. To the extent permitted by law, atStern AS is not responsible for loss or damage caused by the app not working, by changes at iSmartGate, or by how the app is used. <a href="terms.html">Read the terms of use</a>.
+
+</p>
+</section>
+<!-- ---------- Privacy ---------- -->
+<section aria-labelledby="privacy" class="privacy">
+<h2 id="privacy">
+Privacy
+
+</h2>
+<p>
+iShallPass collects no personal data for the developer. Your login is stored encrypted in the car and sent only to your own iSmartGate. <a href="privacy.html">Read the privacy policy</a>.
+
+</p>
+</section>
+<!-- ---------- Also from atStern ---------- -->
+<section aria-labelledby="also">
+<h2 id="also">
+Also from atStern
+
+</h2>
+<a class="sister" href="https://ishallnotslip.atstern.com">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M12 1.5L12 22.5 M2.91 6.75L21.09 17.25 M2.91 17.25L21.09 6.75 M12 6.4L9.47 4.12 M12 6.4L14.53 4.12 M7.15 9.2L3.92 10.25 M7.15 9.2L6.44 5.87 M7.15 14.8L6.44 18.13 M7.15 14.8L3.92 13.75 M12 17.6L14.53 19.88 M12 17.6L9.47 19.88 M16.85 14.8L20.08 13.75 M16.85 14.8L17.56 18.13 M16.85 9.2L17.56 5.87 M16.85 9.2L20.08 10.25" fill="none" stroke="#F47B20" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+<span>
+<span class="sister-name">iShallNotSlip</span>
+<span class="sister-desc">
+The real outdoor and road surface temperature where you drive, with a warning when there is a risk of frost. For cars with Google built-in in Norway and Sweden.
+
+</span>
+</span>
+<span class="more">
+Read more →
+
+</span>
+</a>
+</section>
+</div>
 <footer>
-  <div class="wrap">
-    <p>
-      <span class="en">iShallPass is made by atStern AS. Contact: <a href="mailto:support@atstern.com">support@atstern.com</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></span>
-      <span class="no">iShallPass er laget av atStern AS. Kontakt: <a href="mailto:support@atstern.com">support@atstern.com</a> · <a href="privacy.html">Personvernerklæring</a> · <a href="terms.html">Bruksvilkår</a></span>
-    </p>
-    <p>
-      <span class="en">Also from atStern: <a href="https://ishallnotslip.atstern.com">iShallNotSlip</a> – frost warnings for your car.</span>
-      <span class="no">Også fra atStern: <a href="https://ishallnotslip.atstern.com">iShallNotSlip</a> – frostvarsel i bilen.</span>
-    </p>
-    <p>
-      <span class="en">iShallPass is an independent app and is not affiliated with iSmartGate or Polestar. iSmartGate and Polestar are trademarks of their respective owners.</span>
-      <span class="no">iShallPass er en uavhengig app og har ingen tilknytning til iSmartGate eller Polestar. iSmartGate og Polestar er varemerker som tilhører sine respektive eiere.</span>
-    </p>
-  </div>
+<div class="wrap">
+<p>
+iShallPass is made by atStern AS. Contact: <a href="mailto:support@atstern.com">support@atstern.com</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a>
+
+</p>
+<p>
+Also from atStern: <a href="https://ishallnotslip.atstern.com">iShallNotSlip</a> – frost warnings for your car.
+
+</p>
+<p>
+iShallPass is an independent app and is not affiliated with iSmartGate or Polestar. iSmartGate and Polestar are trademarks of their respective owners.
+
+</p>
+</div>
 </footer>
-
 <script>
-  // ---------- Language ----------
-  // Default: Norwegian for Norwegian browsers, otherwise English.
-  // The choice is remembered in this browser.
-  (function () {
-    var root = document.documentElement;
-    var saved = null;
-    try { saved = localStorage.getItem("lang"); } catch (e) {}
-    var browser = (navigator.language || "en").toLowerCase();
-    var initial = saved || (/^(nb|nn|no)/.test(browser) ? "no" : "en");
-
-    function setLang(lang) {
-      root.setAttribute("data-lang", lang);
-      root.setAttribute("lang", lang === "no" ? "nb" : "en");
-      document.querySelectorAll("[data-set-lang]").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.dataset.setLang === lang));
-      });
-      try { localStorage.setItem("lang", lang); } catch (e) {}
-    }
-
-    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
-      b.addEventListener("click", function () { setLang(b.dataset.setLang); });
+  // Language: each language has its own address. Remember the visitor's
+  // choice when they switch, so the English pages know where to send them.
+  document.querySelectorAll("[data-set-lang]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { localStorage.setItem("lang", a.dataset.setLang); } catch (e) {}
     });
-    setLang(initial);
-  })();
+  });
 
-  // ---------- Garage door ----------
+// ---------- Garage door ----------
   // The door rolls up once when the page loads. The button on the
   // car screen closes and opens it again.
   (function () {
@@ -621,9 +613,7 @@
     function render() {
       bay.classList.toggle("open", open);
       document.getElementById("status-en").textContent = open ? "OPEN" : "CLOSED";
-      document.getElementById("status-no").textContent = open ? "ÅPEN" : "LUKKET";
       document.getElementById("btn-en").textContent = open ? "CLOSE GARAGE" : "OPEN GARAGE";
-      document.getElementById("btn-no").textContent = open ? "LUKK GARASJE" : "ÅPNE GARASJE";
     }
 
     btn.addEventListener("click", function () {

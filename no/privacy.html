@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html lang="nb">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>iShallPass – Personvernerklæring</title>
+<meta name="description" content="Personvernerklæring for appen iShallPass fra atStern AS.">
+<link rel="canonical" href="https://ishallpass.atstern.com/no/privacy.html">
+<link rel="alternate" hreflang="en" href="https://ishallpass.atstern.com/privacy.html">
+<link rel="alternate" hreflang="no" href="https://ishallpass.atstern.com/no/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://ishallpass.atstern.com/privacy.html">
+<link href="/favicon.ico" rel="icon" sizes="48x48"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<meta content="#1B2127" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #DCE0E4;
+    --surface: #EEF1F3;
+    --ink: #1B2127;
+    --muted: #535D67;
+    --line: #B6BEC6;
+    --orange: #F47B20;
+    --orange-ink: #B4530C;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A1F24;
+      --surface: #222930;
+      --ink: #EEF1F3;
+      --muted: #A3ACB5;
+      --line: #36404A;
+      --orange-ink: #F7954A;
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--orange-ink); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+  }
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 700 1.5rem/1 "Barlow Condensed", sans-serif;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .wordmark svg { width: 30px; height: 30px; }
+  .lang {
+    display: flex;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .lang button {
+    font: 600 0.875rem/1 "Barlow", sans-serif;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+  main { padding: 24px 0 64px; }
+  h1 {
+    font: 700 clamp(2.4rem, 5vw, 3.4rem)/1 "Barlow Condensed", sans-serif;
+    margin: 16px 0 8px;
+  }
+  .date { color: var(--muted); margin: 0 0 32px; }
+  .summary {
+    font-size: 1.1875rem;
+    padding: 20px 0;
+    border-top: 3px solid var(--orange);
+    border-bottom: 1px solid var(--line);
+    margin: 0 0 16px;
+  }
+  h2 {
+    font: 600 1.625rem/1.2 "Barlow Condensed", sans-serif;
+    margin: 40px 0 12px;
+  }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.9375rem; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0 48px;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  footer p { margin: 0 0 8px; }
+  .lang a {
+    font: 600 0.875rem/1 "Barlow", sans-serif;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 8px 14px;
+  }
+  .lang a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="wordmark" href="./">
+<svg aria-hidden="true" viewbox="0 0 64 64">
+<path d="M8 26 L32 10 L56 26 V54" fill="none" stroke="#F47B20" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<path d="M8 26 V54" fill="none" stroke="#F47B20" stroke-linecap="round" stroke-width="4"></path>
+<path d="M17 34 H47 M17 41 H47 M17 48 H47" stroke="#F47B20" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+      iShallPass
+    </a>
+<nav class="lang" aria-label="Språk">
+      <a href="/privacy.html" hreflang="en" lang="en" data-set-lang="en">EN</a>
+      <a href="/no/privacy.html" hreflang="no" lang="nb" data-set-lang="no" aria-current="page">NO</a>
+    </nav>
+</header>
+<main>
+<!-- ===================== ENGLISH ===================== -->
+
+<!-- ===================== NORSK ===================== -->
+
+<h1>Personvernerklæring</h1>
+<p class="date">Gjelder fra 18. november 2026</p>
+<p class="summary">iShallPass samler ikke inn personopplysninger til utvikleren. Innloggingen din til iSmartGate blir i bilen, og sendes bare til din egen iSmartGate, slik at appen kan åpne og lukke garasjeporten.</p>
+<h2>Hvem som er ansvarlig</h2>
+<p>iShallPass er utviklet og eies av atStern AS, organisasjonsnummer 837 920 892, Skansejordet 3b, 1383 Asker. Kontakt: <a href="mailto:support@atstern.com">support@atstern.com</a>.</p>
+<p>iShallPass er en app for biler med Android Automotive OS (Google innebygd), for eksempel Polestar 4 og Polestar 2. Den viser status på garasjeporten og lar deg åpne og lukke den via din iSmartGate.</p>
+<h2>Data appen håndterer</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Data</th><th>Hvorfor</th><th>Hvor det lagres</th><th>Sendes til</th></tr>
+</thead>
+<tbody>
+<tr><td>iSmartGate UID</td><td>For å finne din iSmartGate</td><td>I appen, bare i bilen</td><td>Din iSmartGate, via isgaccess.com</td></tr>
+<tr><td>Brukernavn og passord</td><td>For å logge inn på din iSmartGate</td><td>Kryptert med Android Keystore, bare i bilen</td><td>Din iSmartGate, via isgaccess.com</td></tr>
+<tr><td>Portstatus, temperatur, batterinivå</td><td>For å vise dem på skjermen</td><td>Lagres ikke</td><td>Hentes fra din iSmartGate</td></tr>
+<tr><td>Portnavn fra iSmartGate</td><td>For å vise det som tittel</td><td>I appen, bare i bilen</td><td>Ingen</td></tr>
+<tr><td>Innstillinger (valgt port, temperaturenhet, varseltid)</td><td>For å huske valgene dine</td><td>I appen, bare i bilen</td><td>Ingen</td></tr>
+<tr><td>Tidspunkt porten først ble sett åpen</td><td>For varsel om åpen port</td><td>I appen, bare i bilen</td><td>Ingen</td></tr>
+</tbody>
+</table>
+</div>
+<p>All kommunikasjon med iSmartGate skjer over en kryptert forbindelse (HTTPS). Appen kommuniserer bare med din egen iSmartGate. iSmartGates behandling av dine data dekkes av iSmartGates egen personvernerklæring.</p>
+<h2>Dette gjør ikke appen</h2>
+<ul>
+<li>Den sender ingen data til atStern AS eller til servere atStern AS driver.</li>
+<li>Den bruker ikke analyse, sporing eller reklame.</li>
+<li>Den bruker ikke posisjonen din.</li>
+<li>Den deler eller selger ikke data til noen.</li>
+<li>Den tar ikke sikkerhetskopi av innloggingen din i skyen.</li>
+</ul>
+<p>Google Play kan samle inn data om installasjoner og bruk etter Googles egen personvernerklæring.</p>
+<h2>Tillatelser</h2>
+<ul>
+<li><strong>Internett:</strong> for å kommunisere med din iSmartGate.</li>
+<li><strong>Varsler:</strong> for å si fra hvis garasjeporten har stått åpen for lenge. Du kan slå dette av i appen eller i bilens innstillinger.</li>
+</ul>
+<h2>Slette dataene dine</h2>
+<p>Alle data lagres bare i bilen. Du kan slette dem når som helst ved å tømme appens lagringsplass i bilens innstillinger, eller ved å avinstallere appen.</p>
+<h2>Barn</h2>
+<p>Appen er ikke rettet mot barn under 13 år og samler ikke bevisst inn data fra dem.</p>
+<h2>Endringer</h2>
+<p>Hvis erklæringen endres, publiseres den oppdaterte versjonen på denne siden med ny dato.</p>
+<h2>Kontakt</h2>
+<p>Spørsmål om personvern: <a href="mailto:support@atstern.com">support@atstern.com</a>.</p>
+
+</main>
+</div>
+<footer>
+<div class="wrap">
+<p>
+
+iShallPass er laget av atStern AS. <a href="./">Tilbake til iShallPass</a> · <a href="terms.html">Bruksvilkår</a>
+</p>
+<p>
+
+Også fra atStern: <a href="https://ishallnotslip.atstern.com">iShallNotSlip</a> – frostvarsel i bilen.
+</p>
+</div>
+</footer>
+<script>
+  // Language: each language has its own address. Remember the visitor's
+  // choice when they switch, so the English pages know where to send them.
+  document.querySelectorAll("[data-set-lang]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { localStorage.setItem("lang", a.dataset.setLang); } catch (e) {}
+    });
+  });
+
+</script>
+</body>
+</html>

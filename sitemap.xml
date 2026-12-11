@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ishallpass.atstern.com/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ishallpass.atstern.com/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://ishallpass.atstern.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ishallpass.atstern.com/"/>
+  </url>
+  <url>
+    <loc>https://ishallpass.atstern.com/no/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ishallpass.atstern.com/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://ishallpass.atstern.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ishallpass.atstern.com/"/>
+  </url>
+  <url>
+    <loc>https://ishallpass.atstern.com/privacy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ishallpass.atstern.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://ishallpass.atstern.com/no/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ishallpass.atstern.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://ishallpass.atstern.com/no/privacy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ishallpass.atstern.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://ishallpass.atstern.com/no/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ishallpass.atstern.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://ishallpass.atstern.com/terms.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ishallpass.atstern.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://ishallpass.atstern.com/no/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ishallpass.atstern.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://ishallpass.atstern.com/no/terms.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ishallpass.atstern.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://ishallpass.atstern.com/no/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ishallpass.atstern.com/terms.html"/>
+  </url>
+</urlset>
